@@ -4,8 +4,11 @@ public class DoubleUp {
      * Example: doubleUp("hello") -> "hheelllloo"
      */
     public static String doubleUp(String s) {
-        // TODO: Fill in this function
-        return null;
+        String str = "";
+        for (int i = 0; i < s.length(); ++i) {
+            str = str + s.charAt(i) + s.charAt(i);
+        }
+        return str;
     }
 
     void main() {
