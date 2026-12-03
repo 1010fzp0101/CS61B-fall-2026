@@ -1,0 +1,7 @@
+# Question 5. Write the four lines main prints, one per line.
+# Delete these four TODO lines and put your prediction in their place.
+# Do not add blank lines. Then run ParticleTraceTest in IntelliJ.
+steam
+-1
+5
+lava
