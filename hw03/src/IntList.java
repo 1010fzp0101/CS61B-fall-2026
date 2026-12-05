@@ -41,7 +41,16 @@ public class IntList {
      */
     public static IntList incrRecursiveDestructive(IntList L, int x) {
         // TODO: Fill in this code
-        return null;
+        incrRecursiveDestructiveHelper(L, x);
+        return L;
+    }
+
+    private static void incrRecursiveDestructiveHelper(IntList M, int x) {
+        if (M == null) {
+            return;
+        }
+        M.first += x;
+        incrRecursiveDestructiveHelper(M.rest, x);
     }
 
     /*
@@ -55,14 +64,29 @@ public class IntList {
      */
     public int sum() {
         // Optional: Fill in this code
-        return 0;
+        return sumHelper(this, 0);
+    }
+
+    private int sumHelper(IntList L, int total) {
+        if (L == null) {
+            return total;
+        }
+        return sumHelper(L.rest, total + L.first);
     }
 
     /**
      * Destructively adds x to the end of the list.
      */
     public void addLast(int x) {
-        // Optional: Fill in this code
+        addLastHelper(this, x);
+    }
+
+    private void addLastHelper(IntList L, int x) {
+        if (L.rest == null) {
+            L.rest = new IntList(x, null);
+            return;
+        }
+        addLastHelper(L.rest, x);
     }
 
     /**
@@ -72,6 +96,7 @@ public class IntList {
      * be destructive.
      */
     public void addFirst(int x) {
-        // Optional: Fill in this code
+        this.rest = new IntList(this.first, this.rest);
+        this.first = x;
     }
 }
