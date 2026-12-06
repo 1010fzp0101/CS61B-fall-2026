@@ -12,20 +12,39 @@ public class IntList {
     /** Replaces all instances of a with b in L.
      *  Modifies the passed list. Iterative (no recursion allowed). */
     public static void replaceID(IntList L, int a, int b) {
-        // TODO: Fill in this method (destructive, iterative)
+        while (L != null) {
+            if (L.first == a) {
+                L.first = b;
+            }
+            L = L.rest;
+        }
     }
 
     /** Returns a copy of L, but with all instances of a replaced by b.
      *  Does not modify the passed list. Recursive. */
     public static IntList replaceRND(IntList L, int a, int b) {
-        // TODO: Fill in this method (non-destructive, recursive)
-        return null;
+        if (L == null) {
+            return null;
+        }
+        if (L.first == a) {
+            return new IntList(b, replaceRND(L.rest, a, b));
+        } else {
+            return new IntList(L.first, replaceRND(L.rest, a, b));
+        }
     }
 
     /** Replaces all instances of a with b in L.
      *  Modifies the passed list. Recursive. */
     public static void replaceRD(IntList L, int a, int b) {
-        // TODO: Fill in this method (destructive, recursive)
+        if (L == null) {
+            return;
+        }
+        if (L.first == a) {
+            L.first = b;
+            replaceRD(L.rest, a, b);
+        } else {
+            replaceRD(L.rest, a, b);
+        }
     }
 
     /** Adds nodes to this list so that the resulting sequence is a stair,
@@ -34,7 +53,16 @@ public class IntList {
      *  If the sequence is already a stair, does nothing. Returns this list.
      *  Example: [2, 5, 3].stairify() results in [2, 3, 4, 5, 4, 3]. */
     public IntList stairify() {
-        // TODO: Fill in this method (extra, exam-level practice)
+        if (rest != null) {
+            int diff = rest.first - first;
+            if (diff > 1) {
+                rest = new IntList(first + 1, rest);
+            }
+            if (diff < -1) {
+                rest = new IntList(first - 1, rest);
+            }
+            rest.stairify();
+        }
         return this;
     }
 
@@ -49,6 +77,9 @@ public class IntList {
         L1.rest.rest.rest = L2;
         IntList L3 = IntList.of(50);
         L2.rest.rest = L3;
+
+        IntList L = IntList.of(2, 5, 3);
+        IntList g = L.stairify();
     }
 
     /* The methods below are used by the tests for this assignment.

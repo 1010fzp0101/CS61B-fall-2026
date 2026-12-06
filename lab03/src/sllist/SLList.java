@@ -30,7 +30,15 @@ public class SLList {
      *  results in 5 -> 10 -> 6 -> 2, and insert(10, 7) results in
      *  5 -> 6 -> 2 -> 10. */
     public void insert(int x, int position) {
-        // TODO: Fill in this method
+        IntNode p = sentinel;
+        if (position >= size) {
+            position = size;
+        }
+        for (int i = 0; i < position; ++i) {
+            p = p.next;
+        }
+        p.next = new IntNode(x, p.next);
+        size++;
     }
 
     /** Returns the items of this list as an array (provided for testing). */
