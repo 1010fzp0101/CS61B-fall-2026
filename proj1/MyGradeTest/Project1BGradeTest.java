@@ -99,10 +99,8 @@ public class Project1BGradeTest {
         if (!Modifier.isPublic(constructors.get(0).getModifiers())) {
             fail("无参构造器必须是 public。");
         }
-        try {
-            clazz.getMethod("main", String[].class);
-        } catch (NoSuchMethodException e) {
-            fail("需要 public static void main(String[] args)。规格里的 main 就是这个签名。");
+        if (!hasMain(clazz)) {
+            fail("需要 void main() 或 void main(String[] args)。不必是 public static。");
         }
         newDeque();
     }
@@ -467,6 +465,20 @@ public class Project1BGradeTest {
         }
     }
 
+    /** Classic {@code main(String[])} and the compact {@code void main()} are both fine. */
+    private static boolean hasMain(Class<?> clazz) {
+        for (Method method : clazz.getDeclaredMethods()) {
+            if (!method.getName().equals("main") || method.getReturnType() != void.class) {
+                continue;
+            }
+            Class<?>[] params = method.getParameterTypes();
+            if (params.length == 0 || (params.length == 1 && params[0] == String[].class)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private static Class<?> loadClass() {
         try {
             return Class.forName("LinkedListDeque61B");
@@ -737,7 +749,6 @@ public class Project1BGradeTest {
                 Map.entry("size", "()I"),
                 Map.entry("isEmpty", "()Z"),
                 Map.entry("toList", "()Ljava/util/List;"),
-                Map.entry("main", "([Ljava/lang/String;)V"),
                 Map.entry("<init>", "()V"));
         private final Map<String, MethodNode> methods = new HashMap<>();
         private final Map<String, List<String>> edges = new HashMap<>();
@@ -929,7 +940,11 @@ public class Project1BGradeTest {
                 if (!method.name.equals(name)) {
                     continue;
                 }
-                if (descriptor != null && !method.desc.equals(descriptor)) {
+                if (name.equals("main")) {
+                    if (!method.desc.equals("()V") && !method.desc.equals("([Ljava/lang/String;)V")) {
+                        continue;
+                    }
+                } else if (descriptor != null && !method.desc.equals(descriptor)) {
                     continue;
                 }
                 all.add(method);

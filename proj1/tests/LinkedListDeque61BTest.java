@@ -55,7 +55,7 @@ public class LinkedListDeque61BTest {
         Deque61B<Integer> d = new LinkedListDeque61B<>();
         d.addLast(1);
         d.addLast(2);
-        assertThat(d.toList()).containsExactly(1, 1).inOrder();
+        assertThat(d.toList()).containsExactly(1, 2).inOrder();
     }
 
     @Test
@@ -71,7 +71,7 @@ public class LinkedListDeque61BTest {
         Deque61B<Integer> d = new LinkedListDeque61B<>();
         d.addFirst(1);
         d.addFirst(2);
-        assertThat(d.toList()).containsExactly(1, 2).inOrder();
+        assertThat(d.toList()).containsExactly(2, 1).inOrder();
     }
 
     @Test
