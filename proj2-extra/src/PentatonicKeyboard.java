@@ -7,9 +7,14 @@ import edu.princeton.cs.algs4.StdDraw;
 public class PentatonicKeyboard {
     // The C major pentatonic scale: C4, D4, E4, G4, A4.
     // Suggested keys: a s d f g.
-    // TODO: Create one GuitarString per note. An array of GuitarStrings and a
-    //       String of keyboard characters (like "asdfg") will keep your code
-    //       short — charAt and indexOf are your friends.
+    static String keyboard = "asdfg";
+    static GuitarString[] gsArr = {
+            new GuitarString(261.63),
+            new GuitarString(293.66),
+            new GuitarString(329.63),
+            new GuitarString(392.00),
+            new GuitarString(440.00),
+    };
 
     static void main() {
         // StdDraw needs a window to capture keystrokes. This is enough:
@@ -17,13 +22,20 @@ public class PentatonicKeyboard {
         StdDraw.text(0.5, 0.5, "click here, then play: a s d f g");
 
         while (true) {
-            // TODO: If the user has typed a key (StdDraw.hasNextKeyTyped()),
-            //       read it with StdDraw.nextKeyTyped() and pluck the
-            //       matching string (ignore keys that aren't yours).
+            if (StdDraw.hasNextKeyTyped()) {
+                char c = StdDraw.nextKeyTyped();
+                int index = keyboard.indexOf(c);
+                if (index != -1) {
+                    gsArr[index].pluck();
+                }
+            }
 
-            // TODO: Compute the superposition of the strings — the sum of
-            //       every string's sample() — and play it with
-            //       StdAudio.play(sum). Then tic() every string.
+            double sum = 0.0;
+            for (int i = 0; i < 5; ++i){
+                sum += gsArr[i].sample();
+                gsArr[i].tic();
+            }
+            StdAudio.play(sum);
         }
     }
 }

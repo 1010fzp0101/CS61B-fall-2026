@@ -10,40 +10,37 @@ public class GuitarString {
     private static final double DECAY = .996; // energy decay factor
 
     /* Buffer for storing sound data. */
-    // TODO: Declare a Deque61B<Double> called buffer.
+    Deque61B<Double> buffer;
 
     /** Creates a guitar string of the given frequency. */
     public GuitarString(double frequency) {
-        // TODO: Instantiate buffer as your ArrayDeque61B, then fill it with
-        //       zeros until its size is Math.round(SR / frequency) (cast the
-        //       rounded result to an int). This size is the "length" of the
-        //       simulated string: a shorter buffer vibrates faster, giving a
-        //       higher pitch.
+        buffer = new ArrayDeque61B<>();
+        for (int i = 0; i < Math.round(SR / frequency); ++i) {
+            buffer.addLast(0.0);
+        }
     }
 
     /** Plucks the guitar string by replacing the buffer with white noise. */
     public void pluck() {
-        // TODO: Replace every value in the buffer with random noise: remove
-        //       each item and add a new random value between -0.5 and 0.5 in
-        //       its place. You can get such a value with:
-        //           double r = Math.random() - 0.5;
-        //       Call Math.random() separately for every slot — the noise
-        //       should be different in each position.
+        int size = buffer.size();
+        for (int i = 0; i < size; ++i) {
+            buffer.removeFirst();
+            buffer.addLast(Math.random() - 0.5);
+        }
     }
 
     /** Advances the simulation one time step by performing one iteration of
      *  the Karplus-Strong algorithm. */
     public void tic() {
-        // TODO: Remove the sample at the front of the buffer. Average it with
-        //       the new front sample, multiply by DECAY, and add the result to
-        //       the back of the buffer.
-        //       **Do not call StdAudio.play() in here.**
+        Double d1 = buffer.removeFirst();
+        Double d2 = buffer.getFirst();
+        Double avg = (d1 + d2) / 2;
+        Double result = avg * DECAY;
+        buffer.addLast(result);
     }
 
     /** Returns the sample at the front of the buffer. */
     public double sample() {
-        // TODO: Return the sample at the front of the buffer, without
-        //       changing the buffer.
-        return 0;
+        return buffer.getFirst();
     }
 }
