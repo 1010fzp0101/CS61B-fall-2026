@@ -1,8 +1,9 @@
 import edu.princeton.cs.algs4.In;
 
+import java.util.Collections;
 import java.util.List;
 
-public class Star {
+public class Star implements Comparable<Star> {
     private final String name;
     private final double distanceLy;
     private final double massMsun;
@@ -24,16 +25,19 @@ public class Star {
     // You do not need to modify anything above this line
     // (except the "public class Star" line).
 
-    // TODO: Make stars comparable.
+    @Override
+    public int compareTo(Star s) {
+        return Double.compare(this.massMsun, s.massMsun);
+    }
 
     public static void main(String[] args) {
         In in = new In("data/stars20.txt");
         List<Star> stars = ParseUtils.readCsv(in);
 
-        // TODO: Print out the star with the greatest mass.
+        Star maxStar = Collections.max(stars);
+        IO.println(maxStar);
 
-        // TODO: Comment this out after you print out the star with the greatest mass.
-        System.out.println("Loaded " + stars.size() + " stars.");
+//        System.out.println("Loaded " + stars.size() + " stars.");
         int show = 5;
         for (int i = 0; i < show; i += 1) {
             System.out.println(stars.get(i));

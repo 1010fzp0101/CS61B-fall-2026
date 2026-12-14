@@ -1,6 +1,7 @@
 import edu.princeton.cs.algs4.In;
 
 import java.util.Comparator;
+import java.util.List;
 
 public class WordFinder {
     /**
@@ -10,8 +11,13 @@ public class WordFinder {
      *  Use loops. Don't use Collections.max or similar.
      */
     public static String findMax(String[] strings, Comparator<String> c) {
-        // TODO: Implement this.
-        return null;
+        String maxString = strings[0];
+        for (int i = 1; i < strings.length; ++i) {
+            if (c.compare(maxString, strings[i]) < 0) {
+                maxString = strings[i];
+            }
+        }
+        return maxString;
     }
 
     public static void main(String[] args) {
@@ -22,10 +28,11 @@ public class WordFinder {
         //       Use your findMax method!
         //
         //       Start by creating a Comparator that compares based on lower case vowels.
-        Comparator<String> vowelComparator = null;
+        Comparator<String> vowelComparator = WordComparators.getCharListComparator(List.of('a', 'e', 'i', 'o', 'u'));
+        IO.println(findMax(words, vowelComparator));
 
-        // Optional task: Play around with lists of words from Wikipedia articles.
-        // String[] zebraWords = ParseUtils.fetchWords("https://en.wikipedia.org/wiki/zebra");
-        // System.out.println(findMax(zebraWords, vowelComparator));
+//         Optional task: Play around with lists of words from Wikipedia articles.
+         String[] zebraWords = ParseUtils.fetchWords("https://en.wikipedia.org/wiki/zebra");
+         System.out.println(findMax(zebraWords, vowelComparator));
     }
 }
