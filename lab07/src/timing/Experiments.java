@@ -5,6 +5,9 @@ import edu.princeton.cs.algs4.Stopwatch;
 import java.util.ArrayList;
 import java.util.Random;
 
+import static timing.FunctionsToBeTimed.*;
+import static timing.AList.*;
+
 public class Experiments {
 
     private static void printTimingTable(TimingData data) {
@@ -58,15 +61,26 @@ public class Experiments {
     public static TimingData timeSp16fp9p1() {
         TimingData td = new TimingData("sp16fp9p1");
 
-        // TODO: YOUR CODE HERE
+        int ops = 1;
 
+        for (int N = 4000; N <= 128000; N *= 2) {
+            Stopwatch sw = new Stopwatch();
+            long data = sp16fp9p1(N);
+            td.add(N, ops, sw.elapsedTime());
+        }
         return td;
     }
 
     public static TimingData timeSp16fp9p2() {
         TimingData td = new TimingData("sp16fp9p2");
 
-        // TODO: YOUR CODE HERE
+        int ops = 1;
+
+        for (int N = 1000000; N <= 128000000; N *= 2) {
+            Stopwatch sw = new Stopwatch();
+            long data = sp16fp9p2(N);
+            td.add(N, ops, sw.elapsedTime());
+        }
 
         return td;
     }
@@ -74,7 +88,13 @@ public class Experiments {
     public static TimingData timeMsf() {
         TimingData td = new TimingData("msf");
 
-        // TODO: YOUR CODE HERE
+        int ops = 1;
+
+        for (int N = 1000000; N <= 64000000; N *= 2) {
+            Stopwatch sw = new Stopwatch();
+            long data = msf(N);
+            td.add(N, ops, sw.elapsedTime());
+        }
 
         return td;
     }
@@ -82,7 +102,13 @@ public class Experiments {
     public static TimingData timeSp16fp9p5() {
         TimingData td = new TimingData("sp16fp9p5");
 
-        // TODO: YOUR CODE HERE
+        int ops = 1;
+
+        for (int N = 1000; N <= 32000; N *= 2) {
+            Stopwatch sw = new Stopwatch();
+            long data = sp16fp9p5(N);
+            td.add(N, ops, sw.elapsedTime());
+        }
 
         return td;
     }
@@ -90,17 +116,25 @@ public class Experiments {
     public static TimingData timeAListConstruction() {
         TimingData td = new TimingData("AList addLast construction");
 
-        // TODO: YOUR CODE HERE
+        int ops = 1;
+
+        for (int N = 1000; N <= 10000000; N *= 2) {
+            AList<Integer> list = new AList<>();
+            Stopwatch sw = new Stopwatch();
+            for (int i = 0; i < N; i += 1) {
+                list.addLast(i);
+            }
+            td.add(N, ops, sw.elapsedTime());
+        }
 
         return td;
     }
 
     void main() {
-        // TODO: Modify the following line to change the experiment you're running
-        TimingData td = exampleListExperiment();
+        TimingData td = timeAListConstruction();
 
         printTimingTable(td);
-        Fit.plot(td);
+        Fit.plotWithFit(td, Fit.Growth.N);
 
         // Once you have timing data for sp16fp9p1, try drawing a best-fit curve over it, e.g.
         // Fit.plotWithFit(td, Fit.Growth.N_SQUARED);
