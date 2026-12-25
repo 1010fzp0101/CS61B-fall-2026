@@ -29,7 +29,19 @@ public class Lab9DFS {
             throw new IllegalArgumentException("no such node: " + start);
         }
         this.g = g;
-        // TODO: Run the search from start, filling in marked, preOrder, and postOrder.
+        dfsHelper(this.g, start);
+    }
+
+    private void dfsHelper(Lab9Graph g, String v) {
+        marked.add(v);
+        preOrder.add(v);
+        for (String w : g.neighbors(v)) {
+            if (!marked.contains(w)) {
+                marked.add(w);
+                dfsHelper(g, w);
+             }
+         }
+        postOrder.add(v);
     }
 
     /** Returns true if s was reached by the search, i.e. there is a path
