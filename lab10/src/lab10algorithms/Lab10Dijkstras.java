@@ -3,6 +3,7 @@ package lab10algorithms;
 import lab10lib.ExtrinsicMinPQ;
 import lab10lib.Lab10Graph;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -45,21 +46,43 @@ public class Lab10Dijkstras {
         distTo.put(source, 0);
         fringe.changePriority(source, 0);
 
-        // TODO: Fill in the rest of Dijkstra's algorithm.
+        dijkstraHelper(fringe, g);
+
     }
+
+    private void dijkstraHelper(ExtrinsicMinPQ pq, Lab10Graph g) {
+        if (pq.size() == 0) {
+            return;
+        }
+        String v = pq.removeSmallest();
+        for (String w : g.neighbors(v)) {
+            int distance = distTo.get(v) + g.edgeWeight(v, w);
+            if (distance < distTo.get(w)) {
+                pq.changePriority(w, distance);
+                distTo.put(w, distance);
+                edgeTo.put(w, v);
+            }
+        }
+        dijkstraHelper(pq, g);
+    }
+
 
     /** Returns true if there is a path from the source to v. The source
      *  always has a path to itself. */
     public boolean hasPathTo(String v) {
-        // TODO: Replace this with your implementation.
-        return false;
+        if (v.equals(source)) {
+            return true;
+        }
+        return edgeTo.containsKey(v);
     }
 
     /** Returns the total weight of the shortest path from the source to v.
      *  Throws IllegalArgumentException if there is no path to v. */
     public int distTo(String v) {
-        // TODO: Replace this with your implementation.
-        return 0;
+        if (!hasPathTo(v)) {
+            throw new IllegalArgumentException("no such node: " + v);
+        }
+        return distTo.get(v);
     }
 
     /** Returns the shortest path from the source to v as a list of nodes,
@@ -67,7 +90,15 @@ public class Lab10Dijkstras {
      *  itself is the one-element list [source].
      *  Throws IllegalArgumentException if there is no path to v. */
     public List<String> shortestPathTo(String v) {
-        // TODO: Replace this with your implementation.
-        return null;
+        if (!hasPathTo(v)) {
+            throw new IllegalArgumentException("v is not reachable");
+        }
+        List<String> path = new ArrayList<>();
+        while (edgeTo.containsKey(v)) {
+            path.addFirst(v);
+            v = edgeTo.get(v);
+        }
+        path.addFirst(v);
+        return path;
     }
 }

@@ -1,7 +1,9 @@
+import edu.princeton.cs.algs4.StdRandom;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -19,7 +21,7 @@ public class TestComplexOomage {
     /* This should pass if your OomageTestUtility.haveNiceHashCodeSpread
        is correct. This is true even though our given ComplexOomage class
        has a flawed hashCode. */
-    /*@Test
+    @Test
     public void testRandomOomagesHashCodeSpread() {
         List<Oomage> oomages = new ArrayList<>();
         int N = 10000;
@@ -29,18 +31,22 @@ public class TestComplexOomage {
         }
 
         assertThat(OomageTestUtility.haveNiceHashCodeSpread(oomages, 10)).isTrue();
-    }*/
+    }
 
-    /* TODO: Create a list of Complex Oomages called deadlyList
-     * that shows the flaw in the hashCode function.
-     */
-    /*
     @Test
     public void testWithDeadlyParams() {
         List<Oomage> deadlyList = new ArrayList<>();
 
         // Your code here.
+        for (int i = 3; i < 20; i += 1) {
+            ArrayList<Integer> params = new ArrayList<>();
+            for (int k = 0; k < i * 2; ++k) {
+                params.add(16);
+            }
+            deadlyList.add(new ComplexOomage(params));
+        }
+
 
         assertThat(OomageTestUtility.haveNiceHashCodeSpread(deadlyList, 10)).isTrue();
-    } */
+    }
 }

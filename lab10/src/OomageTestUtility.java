@@ -1,9 +1,9 @@
+import java.util.Collection;
 import java.util.List;
 
 public class OomageTestUtility {
     public static boolean haveNiceHashCodeSpread(List<Oomage> oomages, int M) {
         /*
-         * TODO:
          * Write a utility function that returns true if the given oomages
          * have hashCodes that would distribute them fairly evenly across
          * M buckets. To do this, convert each oomage's hashCode to a bucket
@@ -12,6 +12,23 @@ public class OomageTestUtility {
          * than N / 50 Oomages and no bucket has more than N / 2.5 Oomages,
          * where N is the number of Oomages.
          */
-        return false;
+        int[] hashArray = new int[M];
+        for (Oomage omg : oomages) {
+            int index = Math.floorMod(omg.hashCode(), M);
+            hashArray[index]++;
+        }
+        for (int i : hashArray) {
+            if (!verify(i, oomages.size())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean verify(int num, int length) {
+        if (num < length / 50) {
+            return false;
+        }
+        return !(num > length / 2.5);
     }
 }

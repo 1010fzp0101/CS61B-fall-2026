@@ -22,10 +22,9 @@ public class TestSimpleOomage {
 
     @Test
     public void testHashCodePerfect() {
-        /* TODO: Write a test that ensures the hashCode is perfect,
-          meaning no two SimpleOomages should EVER have the same
-          hashCode UNLESS they have the same red, blue, and green values!
-         */
+        SimpleOomage o1 = new SimpleOomage(5, 2 * 5, 3 * 5);
+        SimpleOomage o2 = new SimpleOomage(3 * 5, 2 * 5, 5);
+        assertThat(o1.hashCode()).isNotEqualTo(o2.hashCode());
     }
 
     @Test
@@ -39,7 +38,6 @@ public class TestSimpleOomage {
         assertThat(ooA).isNotEqualTo("ketchup");
     }
 
-    /*
     @Test
     public void testHashCodeAndEqualsConsistency() {
         SimpleOomage ooA = new SimpleOomage(5, 10, 20);
@@ -47,10 +45,9 @@ public class TestSimpleOomage {
         HashSet<SimpleOomage> hashSet = new HashSet<>();
         hashSet.add(ooA);
         assertThat(hashSet.contains(ooA2)).isTrue();
-    }*/
+    }
 
-    /* TODO: Uncomment this test after you finish haveNiceHashCodeSpread in OomageTestUtility */
-    /*@Test
+    @Test
     public void testRandomOomagesHashCodeSpread() {
         List<Oomage> oomages = new ArrayList<>();
         int N = 10000;
@@ -60,5 +57,5 @@ public class TestSimpleOomage {
         }
 
         assertThat(OomageTestUtility.haveNiceHashCodeSpread(oomages, 10)).isTrue();
-    }*/
+    }
 }
