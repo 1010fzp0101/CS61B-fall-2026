@@ -1,6 +1,12 @@
 package main;
 
+import edu.princeton.cs.algs4.In;
+
+import java.sql.Time;
 import java.util.Collection;
+import java.util.Comparator;
+import java.util.Map;
+import java.util.TreeMap;
 
 import static main.TimeSeries.MAX_YEAR;
 import static main.TimeSeries.MIN_YEAR;
@@ -17,13 +23,62 @@ import static main.TimeSeries.MIN_YEAR;
  */
 public class NGramMap {
 
-    // TODO: Add any necessary static/instance variables.
+    private static class WordOfYear {
+
+        public static wordOfYearComparator NAME_COMPARATOR = new wordOfYearComparator();
+
+        public String word;
+        public int year;
+        WordOfYear(String word, int year) {
+            this.word = word;
+            this.year = year;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o instanceof WordOfYear ob) {
+                return ob.word.equals(word) && ob.year == year;
+            }
+            return false;
+        }
+
+        public static class wordOfYearComparator implements Comparator<WordOfYear> {
+            @Override
+            public int compare(WordOfYear o1, WordOfYear o2) {
+                int com = Integer.compare(o1.year, o2.year);
+                if (com == 0) {
+                    return o1.word.compareTo(o2.word);
+                }
+                return com;
+            }
+        }
+    }
+
+    private final Map<WordOfYear, Double> wordHistory;
+    private final Map<Integer, Double> yearHistory;
 
     /**
      * Constructs an NGramMap from WORDHISTORYFILENAME and YEARHISTORYFILENAME.
      */
     public NGramMap(String wordHistoryFilename, String yearHistoryFilename) {
-        // TODO: Fill in this constructor. See the "NGramMap Tips" section of the spec for help.
+        wordHistory = new TreeMap<>(WordOfYear.NAME_COMPARATOR);
+        yearHistory = new TimeSeries();
+        In wordHistoryIn = new In(wordHistoryFilename);
+        In yearHistoryIn = new In(yearHistoryFilename);
+        while (!wordHistoryIn.isEmpty()) {
+            String nextLine = wordHistoryIn.readLine();
+            String[] splitLine = nextLine.split("\t");
+            WordOfYear word = new WordOfYear(splitLine[0], Integer.parseInt(splitLine[1]));
+            wordHistory.put(word, Double.parseDouble(splitLine[2]));
+        }
+        while (!yearHistoryIn.isEmpty()) {
+            String nextLine = yearHistoryIn.readLine();
+            String[] splitLine = nextLine.split(",");
+            yearHistory.put(Integer.parseInt(splitLine[0]), Double.parseDouble(splitLine[1]));
+        }
     }
 
     /**
@@ -34,8 +89,14 @@ public class NGramMap {
      * returns an empty TimeSeries.
      */
     public TimeSeries countHistory(String word, int startYear, int endYear) {
-        // TODO: Fill in this method.
-        return null;
+        TimeSeries ts = new TimeSeries();
+        for (int i = startYear; i <= endYear; ++i) {
+            WordOfYear w = new WordOfYear(word, i);
+            if (wordHistory.containsKey(w)) {
+                ts.put(w.year, wordHistory.get(w));
+            }
+        }
+        return ts;
     }
 
     /**
@@ -45,16 +106,24 @@ public class NGramMap {
      * is not in the data files, returns an empty TimeSeries.
      */
     public TimeSeries countHistory(String word) {
-        // TODO: Fill in this method.
-        return null;
+        TimeSeries ts = new TimeSeries();
+        for (Map.Entry<WordOfYear, Double> entry : wordHistory.entrySet()) {
+            String w = entry.getKey().word;
+            int year = entry.getKey().year;
+            if (w.equals(word)) {
+                ts.put(year, entry.getValue());
+            }
+        }
+        return ts;
     }
 
     /**
      * Returns a defensive copy of the total number of words recorded per year in all volumes.
      */
     public TimeSeries totalCountHistory() {
-        // TODO: Fill in this method.
-        return null;
+        TimeSeries ts = new TimeSeries();
+        ts.putAll(yearHistory);
+        return ts;
     }
 
     /**
@@ -63,8 +132,14 @@ public class NGramMap {
      * TimeSeries.
      */
     public TimeSeries weightHistory(String word, int startYear, int endYear) {
-        // TODO: Fill in this method.
-        return null;
+        TimeSeries ts = new TimeSeries();
+        for (int i = startYear; i <= endYear; ++i) {
+            WordOfYear w = new WordOfYear(word, i);
+            if (wordHistory.containsKey(w)) {
+                ts.put(i, wordHistory.get(w) / yearHistory.get(i));
+            }
+        }
+        return ts;
     }
 
     /**
@@ -73,8 +148,15 @@ public class NGramMap {
      * TimeSeries.
      */
     public TimeSeries weightHistory(String word) {
-        // TODO: Fill in this method.
-        return null;
+        TimeSeries ts = new TimeSeries();
+        for (Map.Entry<WordOfYear, Double> entry : wordHistory.entrySet()) {
+            String w = entry.getKey().word;
+            int year = entry.getKey().year;
+            if (w.equals(word)) {
+                ts.put(year, entry.getValue() / yearHistory.get(year));
+            }
+        }
+        return ts;
     }
 
     /**
@@ -84,8 +166,12 @@ public class NGramMap {
      */
     public TimeSeries summedWeightHistory(Collection<String> words,
                                           int startYear, int endYear) {
-        // TODO: Fill in this method.
-        return null;
+        TimeSeries ts = new TimeSeries();
+        for (String word : words) {
+            TimeSeries tss = weightHistory(word, startYear, endYear);
+            ts = ts.plus(tss);
+        }
+        return ts;
     }
 
     /**
@@ -93,10 +179,12 @@ public class NGramMap {
      * exist in this time frame, ignore it rather than throwing an exception.
      */
     public TimeSeries summedWeightHistory(Collection<String> words) {
-        // TODO: Fill in this method.
-        return null;
+        TimeSeries ts = new TimeSeries();
+        for (String word : words) {
+            TimeSeries tss = weightHistory(word);
+            ts = ts.plus(tss);
+        }
+        return ts;
     }
 
-    // TODO: Add any private helper methods.
-    // TODO: Remove all TODO comments before submitting.
 }

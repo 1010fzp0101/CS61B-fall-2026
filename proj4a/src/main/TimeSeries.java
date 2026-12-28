@@ -1,5 +1,6 @@
 package main;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeMap;
 
@@ -30,15 +31,22 @@ public class TimeSeries extends TreeMap<Integer, Double> {
      */
     public TimeSeries(TimeSeries ts, int startYear, int endYear) {
         super();
-        // TODO: Fill in this constructor.
+        for (int key : ts.keySet()) {
+            if (startYear <= key && key <= endYear) {
+                this.put(key, ts.get(key));
+            }
+        }
     }
 
     /**
      *  Returns all years for this time series in ascending order.
      */
     public List<Integer> years() {
-        // TODO: Fill in this method.
-        return null;
+        List<Integer> list = new ArrayList<>();
+        for (int key : this.keySet()) {
+            list.addLast(key);
+        }
+        return list;
     }
 
     /**
@@ -46,8 +54,11 @@ public class TimeSeries extends TreeMap<Integer, Double> {
      *  order of years().
      */
     public List<Double> data() {
-        // TODO: Fill in this method.
-        return null;
+        List<Double> list = new ArrayList<>();
+        for (int key : this.keySet()) {
+            list.addLast(this.get(key));
+        }
+        return list;
     }
 
     /**
@@ -60,8 +71,18 @@ public class TimeSeries extends TreeMap<Integer, Double> {
      * should store the value from the TimeSeries that contains that year.
      */
     public TimeSeries plus(TimeSeries ts) {
-        // TODO: Fill in this method.
-        return null;
+        TimeSeries ts_ = new TimeSeries();
+        for (int key : this.keySet()) {
+            ts_.put(key, this.get(key));
+        }
+        for (int key : ts.keySet()) {
+            if (ts_.containsKey(key)) {
+                ts_.put(key, ts_.get(key) + ts.get(key));
+                continue;
+            }
+            ts_.put(key, ts.get(key));
+        }
+        return ts_;
     }
 
     /**
@@ -74,10 +95,18 @@ public class TimeSeries extends TreeMap<Integer, Double> {
      * If TS has a year that is not in this TimeSeries, ignore it.
      */
     public TimeSeries dividedBy(TimeSeries ts) {
-        // TODO: Fill in this method.
-        return null;
+        TimeSeries ts_ = new TimeSeries();
+        for (int key : this.keySet()) {
+            if (!ts.containsKey(key)) {
+                throw new IllegalArgumentException();
+            }
+            ts_.put(key, this.get(key));
+        }
+        for (int key : ts.keySet()) {
+            if (ts_.containsKey(key)) {
+                ts_.put(key, ts_.get(key) / ts.get(key));
+            }
+        }
+        return ts_;
     }
-
-    // TODO: Add any private helper methods.
-    // TODO: Remove all TODO comments before submitting.
 }
