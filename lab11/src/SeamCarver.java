@@ -92,24 +92,30 @@ public class SeamCarver {
         int w = e.length;
         int h = e[0].length;
 
-        //TODO: Initialize m, the 2d array you are returning
+        double[][] m = new double[w][h];
 
-        //TODO: Populate the first row. HINT: What stays constant: x or y?
+        for (int i = 0; i < w; ++i) {
+            m[i][0] = e[i][0];
+        }
 
-        //TODO: Uncomment (Highlight, then CMD or CTRL + /), then iterate through the rest
-        // for (int y = _; y < _; y += 1) {
-        //     for (int x = _; x < _; x += 1) {
-        //         //TODO: Find the minimum of the three tiles "above".
-        //         //Remember to consider cases where we are on the edge
+         for (int y = 1; y < h; y += 1) {
+             for (int x = 0; x < w; x += 1) {
+                 //Remember to consider cases where we are on the edge
+                 double min = m[x][y - 1];
+                 if (x == 0 && x < w - 1) {
+                     min = Math.min(m[x + 1][y - 1], min);
+                 } else if (x == w - 1 && x > 0) {
+                     min = Math.min(m[x - 1][y - 1], min);
+                 } else if (0 < x && x < w - 1) {
+                     min = Math.min(Math.min(min, m[x - 1][y - 1]), m[x + 1][y - 1]);
+                 }
 
+                 m[x][y] = e[x][y] + min;
 
-        //         //TODO: Set m[x][y] to be "e[x][y] + above" (what you just calculated)
+             }
+         }
 
-        //     }
-        // }
-
-        //TODO: Return m
-        return null;
+        return m;
     }
 
     /** Given a table M as produced by computeM, returns the vertical seam it
@@ -125,20 +131,29 @@ public class SeamCarver {
         int w = m.length;
         int h = m[0].length;
 
-        //TODO: Initialize seam, the array you are returning
+        int[] seam = new int[h];
 
-        //TODO: Set the last element of the seam to be the x-index of the smallest value in the bottom row
-        //Hint: Find the minimum value while also keeping track of the x-index corresponding to that minimum value
+        for (int i = 1; i < w; ++i) {
+            if (m[i][h - 1] < m[seam[h - 1]][h - 1]) {
+                seam[h - 1] = i;
+            }
+        }
 
-        // //TODO: Uncomment (Highlight, then CMD or CTRL + /), then iterate upwards from the 2nd-to-last row
-        // for (int y = _; y >= _; y -= 1) {
-        //     //TODO: Set the value of seam[y] to be the x-index of the lowest of the
-        //     //(up-to) three values around seam[y+1]
-        //     //Hint: This is the same formula as earlier, but with only 3 elements
+         for (int y = h - 2; y >= 0; y -= 1) {
+             seam[y] = seam[y + 1];
+             if (seam[y + 1] > 0) {
+                 if (m[seam[y + 1] - 1][y] < m[seam[y]][y]) {
+                     seam[y] = seam[y + 1] - 1;
+                 }
+             }
+             if (seam[y + 1] < w - 1) {
+                 if (m[seam[y + 1] + 1][y] < m[seam[y]][y]) {
+                     seam[y] = seam[y + 1] + 1;
+                 }
+             }
 
-        // }
-        //TODO: Return the seam
-        return null;
+         }
+        return seam;
     }
 
     /** Returns a minimum-energy horizontal seam: an array of length width()
