@@ -1,0 +1,33 @@
+I set the length of the string to 100
+
+random tests:
+
+Enter # strings to insert into ULLMap: 50000
+ULLMap: 6.24 sec
+
+Enter # strings to insert into your MyHashMap: 50000
+MyHashMap: 0.08 sec
+
+Enter # strings to insert into Java's HashMap: 50000
+Java's Built-in HashMap: 0.07 sec
+
+in-order tests:
+Enter # strings to insert into ULLMap: 50000
+ULLMap: 5.74 sec
+
+Enter # strings to insert into MyHashMap: 50000
+MyHashMap: 0.05 sec
+
+Enter # strings to insert into Java's HashMap: 50000
+Java's Built-in HashMap: 0.03 sec
+
+Enter # strings to insert into ULLMap: 60000
+ULLMap: 10.16 sec
+
+Enter # strings to insert into MyHashMap: 60000
+MyHashMap: 0.04 sec
+
+Enter # strings to insert into Java's HashMap: 60000
+Java's Built-in HashMap: 0.03 sec
+
+Overall, my implementation is all most as far as the java's implementation

@@ -1,6 +1,9 @@
 package hashmap;
 
-import java.util.Collection;
+import org.jspecify.annotations.NonNull;
+import org.knowm.xchart.internal.chartpart.Axis_;
+
+import java.util.*;
 
 /**
  *  A hash table-backed Map implementation.
@@ -27,11 +30,18 @@ public class MyHashMap<K, V> implements Map61B<K, V> {
     /* Instance Variables */
     private Collection<Node>[] buckets;
     // You should probably define some more!
+    int capacity;
+    double loadFactor;
+    int size;
 
     /** Constructors */
-    public MyHashMap() { }
+    public MyHashMap() {
+        this(16, 0.75);
+    }
 
-    public MyHashMap(int initialCapacity) { }
+    public MyHashMap(int initialCapacity) {
+        this(initialCapacity, 0.75);
+    }
 
     /**
      * MyHashMap constructor that creates a backing array of initialCapacity.
@@ -40,7 +50,15 @@ public class MyHashMap<K, V> implements Map61B<K, V> {
      * @param initialCapacity initial size of backing array
      * @param loadFactor maximum load factor
      */
-    public MyHashMap(int initialCapacity, double loadFactor) { }
+    public MyHashMap(int initialCapacity, double loadFactor) {
+        capacity = initialCapacity;
+        this.loadFactor = loadFactor;
+        buckets = new Collection[initialCapacity];
+        for (int i = 0; i < initialCapacity; ++i) {
+            buckets[i] = createBucket();
+        }
+        size = 0;
+    }
 
     /**
      * Returns a data structure to be a hash table bucket
@@ -63,11 +81,135 @@ public class MyHashMap<K, V> implements Map61B<K, V> {
      * OWN BUCKET DATA STRUCTURES WITH THE NEW OPERATOR!
      */
     protected Collection<Node> createBucket() {
-        // TODO: Fill in this method.
+        return new LinkedList<>();
+    }
+
+    private void resize() {
+        Collection<Node>[] that = new Collection[capacity * 2];
+        for (int i = 0; i < capacity * 2; ++i) {
+            that[i] = createBucket();
+        }
+        for (int i = 0; i < capacity; ++i) {
+            for (Node node : buckets[i]) {
+                int index = Math.floorMod(node.key.hashCode(), capacity * 2);
+                that[index].add(node);
+            }
+        }
+        capacity *= 2;
+        buckets = that;
+    }
+
+    @Override
+    public void put(K key, V value) {
+        if ((double)size / capacity > loadFactor) {
+            resize();
+        }
+        int index = Math.floorMod(key.hashCode(), capacity);
+        for (Node node : buckets[index]) {
+            if (node.key.equals(key)) {
+                node.value = value;
+                return;
+            }
+        }
+        buckets[index].add(new Node(key, value));
+        size += 1;
+    }
+
+    @Override
+    public V get(K key) {
+        int index = Math.floorMod(key.hashCode(), capacity);
+        for (Node node : buckets[index]) {
+            if (node.key.equals(key)) {
+                return node.value;
+            }
+        }
         return null;
     }
 
-    // TODO: Implement the methods of the Map61B Interface below
-    // Your code won't compile until you do so!
+    @Override
+    public boolean containsKey(K key) {
+        int index = Math.floorMod(key.hashCode(), capacity);
+        for (Node node : buckets[index]) {
+            if (node.key.equals(key)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public int size() {
+        return size;
+    }
+
+    @Override
+    public void clear() {
+        size = 0;
+        for (int i = 0; i < capacity; ++i) {
+            buckets[i] = createBucket();
+        }
+    }
+
+    @Override
+    public Set<K> keySet() {
+        Set<K> set = new HashSet<>();
+        for (Collection<Node> c : buckets) {
+            for (Node node : c) {
+                set.add(node.key);
+            }
+        }
+        return set;
+    }
+
+    @Override
+    public V remove(K key) {
+        int index = Math.floorMod(key.hashCode(), capacity);
+        for (Node node : buckets[index]) {
+            if (node.key == key) {
+                buckets[index].remove(node);
+                size -= 1;
+                return node.value;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public @NonNull Iterator<K> iterator() {
+        return new myIterator();
+    }
+
+    private class myIterator implements Iterator<K> {
+        int index;
+        Iterator<Node> iter;
+
+        public myIterator() {
+            iter = null;
+            index = 0;
+        }
+
+        @Override
+        public boolean hasNext() {
+            if (iter != null) {
+                if (iter.hasNext()) {
+                    return true;
+                }
+                index++;
+            }
+            while (index != capacity - 1) {
+                iter = buckets[index].iterator();
+                if (iter.hasNext()) {
+                    return true;
+                }
+                index++;
+            }
+            return false;
+        }
+
+        @Override
+        public K next() {
+            return iter.next().key;
+        }
+    }
 
 }
