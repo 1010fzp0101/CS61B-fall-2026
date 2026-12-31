@@ -59,6 +59,13 @@ proj4*/data/
 proj4*/*.zip
 proj4*/*.txt
 
+# Local grade tests (do not submit); keep proj4cd
+**/MyGradeTest/
+**/myGradeTest/
+**/mygradetest/
+!proj4cd/MyGradeTest/
+!proj4cd/MyGradeTest/**
+
 # Library
 *.jar
 
