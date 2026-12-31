@@ -1,5 +1,7 @@
 import browser.NgordnetQuery;
 import browser.NgordnetQueryHandler;
+import main.HyponymsHandler;
+import main.WordNet;
 import org.junit.jupiter.api.Test;
 import main.AutograderBuddy;
 
@@ -45,5 +47,31 @@ public class TestOneWordK0Hyponyms {
         assertThat(actual).isEqualTo(expected);
     }
 
-    // TODO: Add more unit tests (including edge case tests) here.
+    @Test
+    public void testK2() {
+        WordNet wordnet = new WordNet(HYPONYMS_EECS_FILE, SYNSETS_EECS_FILE, WORD_HISTORY_EECS_FILE, YEAR_HISTORY_FILE);
+        HyponymsHandler handler = new HyponymsHandler(wordnet);
+        List<String> words = new ArrayList<>();
+        words.add("CS61A");
+
+        NgordnetQuery nq = new NgordnetQuery(words, 2010, 2020, 2);
+
+        handler.handle(nq);
+        List<String> actual = handler.ll;
+        assertThat(actual).containsExactly("CS61A", "CS61B");
+    }
+
+    @Test
+    public void testK3() {
+        WordNet wordnet = new WordNet(HYPONYMS_EECS_FILE, SYNSETS_EECS_FILE, WORD_HISTORY_EECS_FILE, YEAR_HISTORY_FILE);
+        HyponymsHandler handler = new HyponymsHandler(wordnet);
+        List<String> words = new ArrayList<>();
+        words.add("CS170");
+
+        NgordnetQuery nq = new NgordnetQuery(words, 2010, 2020, 3);
+
+        handler.handle(nq);
+        List<String> actual = handler.ll;
+        assertThat(actual).containsExactly("CS170", "CS172", "CS174");
+    }
 }

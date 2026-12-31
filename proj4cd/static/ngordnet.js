@@ -117,7 +117,7 @@ $(function() {
     function hypohistButton() {
         console.log("hypohist call");
         $("#plot").show();
-        $("#textresult").hide();
+        $("#textresult").show();
 
         var params = get_params();
         console.log(params);
@@ -129,6 +129,7 @@ $(function() {
                 console.log(data)
 
                 plot.src = 'data:image/png;base64,' + data;
+                textresult.value = data;
 
             },
             error: function(data) {

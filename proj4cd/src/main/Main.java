@@ -18,6 +18,8 @@ public class Main {
     /** Wordnet Files */
     private static final String SYNSETS_EECS_FILE = PREFIX + "synsets_eecs.txt";
     private static final String HYPONYMS_EECS_FILE = PREFIX + "hyponyms_eecs.txt";
+    public static final String HYPONYMS_SIZE10_FILE = PREFIX + "hyponyms_size10.txt";
+    public static final String SYNSETS_SIZE10_FILE = PREFIX + "synsets_size10.txt";
     public static final String SYNSETS_SIZE16_FILE = PREFIX + "synsets_size16.txt";
     public static final String HYPONYMS_SIZE16_FILE = PREFIX + "hyponyms_size16.txt";
     public static final String SYNSETS_SIZE1000_FILE = PREFIX + "synsets_size1000.txt";
@@ -32,8 +34,14 @@ public class Main {
     public static void main(String[] args) {
         NgordnetServer hns = new NgordnetServer();
 
-        // TODO: modify HyponymsHandler
-        // hns.register("hyponyms", new HyponymsHandler());
+        WordNet wordNet = new WordNet(HYPONYMS_SIZE82191_FILE, SYNSETS_SIZE82191_FILE, WORD_HISTORY_SIZE14377_FILE, YEAR_HISTORY_FILE);
+        NGramMap ngm = new NGramMap(WORD_HISTORY_SIZE14377_FILE, YEAR_HISTORY_FILE);
+
+        hns.register("hyponyms", new HyponymsHandler(wordNet));
+        hns.register("history", new HistoryHandler(ngm));
+        hns.register("historytext", new HistoryTextHandler(ngm));
+        hns.register("hypohist", new HypohistHandler(wordNet, ngm));
+
         // Register all handlers before calling startUp.
         hns.startUp();
 

@@ -9,6 +9,8 @@ public class AutograderBuddy {
             String wordHistoryFile, String yearHistoryFile,
             String synsetFile, String hyponymFile) {
 
-        throw new RuntimeException("Please fill out AutograderBuddy.java!");
+        WordNet wordnet = new WordNet(hyponymFile, synsetFile, wordHistoryFile, yearHistoryFile);
+
+        return new HyponymsHandler(wordnet);
     }
 }
